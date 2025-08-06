@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <!-- 단계 1: 씨앗 (GMO) -->
+  <g transform="translate(50, 50)">
+    <!-- 흙 -->
+    <rect x="-30" y="20" width="60" height="20" fill="#795548" rx="5" ry="5"/>
+    <!-- 씨앗 (빨간색) -->
+    <circle cx="0" cy="15" r="5" fill="#FF0000"/>
+    <!-- 경고 표시 -->
+    <path d="M-5,10 L0,5 L5,10 L0,15 Z" fill="#FF0000" stroke="#8B0000" stroke-width="1"/>
+    <!-- 텍스트 -->
+    <text x="0" y="60" font-family="Arial" font-size="14" text-anchor="middle" fill="#FF0000">GMO 씨앗</text>
+    <!-- 빛나는 효과 -->
+    <circle cx="0" cy="15" r="8" fill="none" stroke="#FF0000" stroke-width="1" opacity="0.5"/>
+    <circle cx="0" cy="15" r="12" fill="none" stroke="#FF0000" stroke-width="1" opacity="0.3"/>
+  </g>
+</svg>

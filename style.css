@@ -1,0 +1,477 @@
+/* 기본 스타일 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Courier New', monospace;
+    image-rendering: pixelated;
+}
+
+body {
+    background-color: #87CEEB;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    color: #333;
+}
+
+.game-container {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    width: 800px;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+header {
+    background-color: #4CAF50;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.resources {
+    display: flex;
+    justify-content: space-around;
+    background-color: #388E3C;
+    padding: 10px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* 게임 영역 */
+.game-area {
+    position: relative;
+    height: 400px;
+    background-color: #8BC34A;
+    overflow: hidden;
+    border-bottom: 4px solid #5A8622;
+}
+
+.character-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.character {
+    position: absolute;
+    width: 32px;
+    height: 48px;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAwCAYAAABwrHhvAAABhGlDQ1BJQ0MgcHJvZmlsZQAAKJF9kT1Iw0AcxV9TpSIVBzuIOGSoThZERRy1CkWoEGqFVh1MbvqhNGlIUlwcBdeCgx+LVQcXZ10dXAVB8APE0clJ0UVK/F9SaBHjwXE/3t173L0DhGaVqWbPOKBqlpFOxMVcflUMvCKIEYQxICJTT2YWM/AcX/fw8fUuyrO8z/05BpWCyQCfSDzHdMMi3iCe2bR0zvvEYVaWFOJz4nGDLkj8yHXZ5TfOJYcFnhk2Mul54jCxWOpiuYvZsqmIJ4mjigZlPpf3MOOcFjJV3qY3zxVDg74lhJW0VeI04tim0kBykqfVjGdaR+oeUuJrdcraf9J8YKisK2m6RBxLaCGFBBk1lFGBhRjtGikmUjTa8RQPo9j/iOOTcC4JrjKYORaQoEZ+8D/43a1ZmJ50k0ISIPjibGMcCIR2gVbDsb5x7NjpAf5n4Epr+St1YOaT9FpLixwBfdvAxXVLU/aAyx1g8MmQTdmVgrSE/jz9uD7CfwP0rnmzdczx9AFI06ySN8DBITBapOx1j3d3d/b275lWfz9XcnKPAUMNZAAAAAlwSFlzAAAuIwAALiMBeKU/dgAAAAd0SU1FB+gGEQYQALb6538AAAAZdEVYdENvbW1lbnQAQ3JlYXRlZCB3aXRoIEdJTVBXgQ4XAAADLklEQVRYw+2XTUhUURTHf+/NjB8zWmqIH6UVRkIEFVFEFC2iIFq0aNGqRdCiRUFQixZBQUFEQR8bCdq0KoKgD6Igoqj8KCOtLLXUJj/GcWbevS3eu29mxpkZZyYI6sDlvfvuO+f87/+ce+59SmuNZVkCOALsB7YAK4GFgA9QwCTwDXgLPAVuAy8ty7KklBZAK6XiwCngKJBwMVYDSeAucMayLDsupcwCZ4ELbhZnEQEuWpYVl1LKOuCBS+NuUQNck1LKBuCpB+NucdKyrCYJnAU2zZPxLLYCpyVwYB6Nz+KwBHb9B+PZfVulUqkFmqZVCCHcTFQDEeBzIYGUUgAtwAEppYrFYqRSKeLxONlsdq6QrQIagA+FBEKIJcAJYGUikWDhwoUkk0lisRjpdJpsNjsXST1QJ4QQhQTrgfVCCOH3+0kmk0QiEWKxGJlMBq11IUkYqJJSqkICgNFRnRBCVFdXMzU1RSQSIRqNkk6nC0kEIFwJtNYaQAghfD4f8XicaDRKLBYjlUqVIhFuCLTWWmstpJTC7/cTj8eJRCJEo1EmJyeZIZFSqmIhKCQQWmtdUVEhhBD4/X6i0SixWIxEIkEqlcqFRErpKgSFBEIIoZRSPp+PYDBIJBIhGo0yMTFBOp3OkQghXOeBKiQQQiillPD5fAQCAcLhMJFIhPHxcSYnJ3NJXErgKgdmk1gIIXw+H8FgkHA4zNjYGOPj46TTaaSUrhK4UoFSKpfEgUCAUChEOBxmbGyM8fFxJiYmciQuVeA6CWeTOBgMEgqFGBkZYXR0lLGxMSYmJlBKuUrCsgSzSRwKhQiFQoyMjDA6OsrIyAjRaJRMJlOWxLUKZpM4GAwSDAYZHh5meHiYkZERRkdHiUajZDKZkiRlqSCfxIFAgIGBAYaGhhgaGmJ4eJhIJEIqlSpJUlYS5pM4EAjQ399Pf38/g4ODDA4OMjY2RjKZLEpSdh3IJ7Hf76evr4++vj76+/vp7++nt7eX7u5uent76enpobe3l76+Pvr7++nr6+P79+9/fZf8BHES5A5zVYDaAAAAAElFTkSuQmCC');
+    background-repeat: no-repeat;
+    transition: left 0.1s, top 0.1s;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.farm-container {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 10px;
+    padding: 20px;
+    height: 100%;
+}
+
+.plot {
+    background-color: #795548;
+    border: 2px solid #5D4037;
+    border-radius: 5px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.plot:hover {
+    background-color: #8D6E63;
+}
+
+.plot.planted {
+    cursor: default;
+}
+
+.plot.ready {
+    cursor: pointer;
+}
+
+.crop {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: contain;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    transition: transform 0.2s;
+}
+
+.crop.seed {
+    background-image: url('corn_seed.svg');
+    background-size: 70px 70px;
+}
+
+.crop.growing {
+    background-image: url('corn_growing.svg');
+    background-size: 70px 70px;
+}
+
+.crop.ready {
+    background-image: url('corn_ready.svg');
+    background-size: 70px 70px;
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+/* 유전자조작 옥수수 스타일 */
+.crop.gmo.seed {
+    background-image: url('corn_gmo_seed.svg');
+    background-size: 70px 70px;
+    border: 2px solid darkred;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+    animation: pulse 1s infinite;
+}
+
+.crop.gmo.growing {
+    background-image: url('corn_gmo_growing.svg');
+    background-size: 70px 70px;
+    border: 2px solid darkred;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+    animation: pulse 1s infinite;
+}
+
+.crop.gmo.ready {
+    background-image: url('corn_gmo_ready.svg');
+    background-size: 70px 70px;
+    border: 2px solid darkred;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+    animation: pulse 1s infinite;
+}
+
+.gmo-text {
+    color: red;
+    font-weight: bold;
+    text-shadow: 1px 1px 1px black;
+}
+
+.gmo-warning {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(255, 0, 0, 0.7);
+    color: white;
+    font-weight: bold;
+    padding: 2px;
+    font-size: 12px;
+    text-align: center;
+    z-index: 10;
+    animation: blink 0.5s infinite;
+}
+
+.gmo-success {
+    animation: pulse 0.5s infinite;
+}
+
+/* 깜빡임 애니메이션 */
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* 펄스 애니메이션 */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* 컨트롤 영역 */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 15px;
+    background-color: #E0E0E0;
+}
+
+button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #388E3C;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* 게임 설명 */
+.instructions {
+    padding: 15px;
+    background-color: #F5F5F5;
+}
+
+.instructions h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.instructions p {
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+/* 돈 나무 스타일 */
+.money-tree-plot {
+    background-color: #8B4513;
+    border: 2px solid #5D4037;
+}
+
+.money-tree-empty {
+    background-image: url('money_tree_seed.svg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 70px 70px;
+    cursor: pointer;
+}
+
+.money-tree-growing {
+    background-image: url('money_tree_growing.svg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 70px 70px;
+    cursor: default;
+}
+
+.money-tree-ready {
+    background-image: url('money_tree_ready.svg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 70px 70px;
+    cursor: pointer;
+    animation: pulse 1s infinite alternate;
+}
+
+/* 성장 단계 표시 스타일 */
+.growth-stage {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    text-align: center;
+    font-size: 12px;
+    padding: 2px 0;
+    z-index: 5;
+}
+
+.ready-text {
+    background-color: rgba(255, 215, 0, 0.7);
+    color: black;
+    font-weight: bold;
+    animation: pulse-text 1s infinite alternate;
+}
+
+@keyframes pulse-text {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+}
+
+/* 수확 가능 메시지 스타일 */
+.harvest-message {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(255, 215, 0, 0.7);
+    color: black;
+    text-align: center;
+    font-size: 12px;
+    padding: 2px 0;
+    font-weight: bold;
+    z-index: 5;
+    animation: pulse-text 1s infinite alternate;
+}
+
+/* 아이템 관련 스타일 */
+.item-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.item-status {
+    display: flex;
+    gap: 10px;
+    margin-left: 10px;
+}
+
+.item-icon {
+    width: 24px;
+    height: 24px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.item-icon.watering-can {
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAA+0lEQVR4nO2UMQrCQBBFXyqPYGFhYWHhEWy8gXgDsbfxBnoDG2/gDcQbeAMLCwsLCwsLi0hAJrCBkGR3J4KFPkiXmZ3/Z/6fYfgXJVADLTAGRkAFVMAYaIADsAXyb8FnwBnwXnQCpncN5sDBE/wKzIHSJZQAM2DnmXcAZl8ZlMAWuDnAV2DhS9Ml2QA3x9wbMPUZVMDZAX4Dxo45DXDwGVQeeBcw8MxpfQZDD7wPGHhyGvgMEg+8Cxh4cpr4DGIPvA0YeHKKfQaRB94EDDw5RT6D0ANvAwZf5xS6Nk0EHIGhJzn9Ug+fQQ7sgLsn+A7IfMH/pB69XVvPrK7ernwAAAAASUVORK5CYII=');
+}
+
+.item-icon.fertilizer {
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAA5ElEQVR4nO2TMQrCQBBFXyqPYGFhYWHhEWy8gXgDsbfxBnoDG2/gDcQbeAMLCwsLCwsLi0hAJrCBkGR3J4KFPkiXmZ3/Z/6fYfgXJVADLTAGRkAFVMAYaIADsAXyb8FnwBnwXnQCpncN5sDBE/wKzIHSJZQAM2DnmXcAZl8ZlMAWuDnAV2DhS9Ml2QA3x9wbMPUZVMDZAX4Dxo45DXDwGVQeeBcw8MxpfQZDD7wPGHhyGvgMEg+8Cxh4cpr4DGIPvA0YeHKKfQaRB94EDDw5RT6D0ANvAwZf5xS6Nk0EHIGhJzn9Ug+fQQ7sgLsn+A7IfMH/pB69XVvPrK7ernwAAAAASUVORK5CYII=');
+}
+
+.item-icon.sprinkler {
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAA1ElEQVR4nO2UMQrCQBBFXyqPYGFhYWHhEWy8gXgDsbfxBnoDG2/gDcQbeAMLCwsLCwsLi0hAJrCBkGR3J4KFPkiXmZ3/Z/6fYfgXJVADLTAGRkAFVMAYaIADsAXyb8FnwBnwXnQCpncN5sDBE/wKzIHSJZQAM2DnmXcAZl8ZlMAWuDnAV2DhS9Ml2QA3x9wbMPUZVMDZAX4Dxo45DXDwGVQeeBcw8MxpfQZDD7wPGHhyGvgMEg+8Cxh4cpr4DGIPvA0YeHKKfQaRB94EDDw5RT6D0ANvAwZf5/QAXRJbz9YDm4QAAAAASUVORK5CYII=');
+}
+
+.water-drop {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAA1ElEQVR4nO2UMQrCQBBFXyqPYGFhYWHhEWy8gXgDsbfxBnoDG2/gDcQbeAMLCwsLCwsLi0hAJrCBkGR3J4KFPkiXmZ3/Z/6fYfgXJVADLTAGRkAFVMAYaIADsAXyb8FnwBnwXnQCpncN5sDBE/wKzIHSJZQAM2DnmXcAZl8ZlMAWuDnAV2DhS9Ml2QA3x9wbMPUZVMDZAX4Dxo45DXDwGVQeeBcw8MxpfQZDD7wPGHhyGvgMEg+8Cxh4cpr4DGIPvA0YeHKKfQaRB94EDDw5RT6D0ANvAwZf5/QAXRJbz9YDm4QAAAAASUVORK5CYII=');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.7;
+    animation: water-drop 1s forwards;
+    pointer-events: none;
+}
+
+@keyframes water-drop {
+    0% { transform: scale(0.5); opacity: 0.7; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+.item-effect {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    z-index: 1000;
+    transition: opacity 1s;
+}
+
+.item-effect h3 {
+    margin-top: 0;
+    color: #4CAF50;
+}
+
+.item-effect.fade-out {
+    opacity: 0;
+}
+
+.water-effect {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 150, 255, 0.8);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    z-index: 1000;
+    animation: fade-in-out 2s forwards;
+}
+
+@keyframes fade-in-out {
+    0% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+    20% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    80% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+}
+
+.harvest-effect.fertilized {
+    color: lime;
+    font-size: 24px;
+    text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+}
+
+/* 성장 단계 다이어그램 스타일 */
+.growth-diagrams {
+    padding: 15px;
+    background-color: #F5F5F5;
+    border-top: 1px solid #E0E0E0;
+}
+
+.growth-diagrams h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #333;
+    text-align: center;
+}
+
+.diagram-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.growth-diagram {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* 반응형 디자인 */
+@media (max-width: 600px) {
+    .farm-container {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .resources {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    button {
+        width: 100%;
+        max-width: 200px;
+    }
+    
+    .item-controls {
+        flex-direction: column;
+    }
+}

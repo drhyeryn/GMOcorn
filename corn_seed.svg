@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <!-- 단계 1: 씨앗 -->
+  <g transform="translate(50, 50)">
+    <!-- 흙 -->
+    <rect x="-30" y="20" width="60" height="20" fill="#795548" rx="5" ry="5"/>
+    <!-- 씨앗 -->
+    <circle cx="0" cy="15" r="5" fill="#8B4513"/>
+    <!-- 텍스트 -->
+    <text x="0" y="60" font-family="Arial" font-size="14" text-anchor="middle" fill="#333">씨앗</text>
+  </g>
+</svg>

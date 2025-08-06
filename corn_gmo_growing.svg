@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <!-- 단계 3: 성장 중 (GMO) -->
+  <g transform="translate(50, 50)">
+    <!-- 흙 -->
+    <rect x="-30" y="20" width="60" height="20" fill="#795548" rx="5" ry="5"/>
+    <!-- 줄기 -->
+    <line x1="0" y1="20" x2="0" y2="-30" stroke="#FF0000" stroke-width="3"/>
+    <!-- 잎 (빨간색) -->
+    <path d="M0,-30 C10,-35 20,-30 15,-20 C25,-25 30,-15 20,-5" fill="#FF3333" stroke="#8B0000" stroke-width="1"/>
+    <path d="M0,-30 C-10,-35 -20,-30 -15,-20 C-25,-25 -30,-15 -20,-5" fill="#FF3333" stroke="#8B0000" stroke-width="1"/>
+    <path d="M0,-15 C8,-20 15,-15 12,-8 C18,-12 22,-5 15,2" fill="#FF3333" stroke="#8B0000" stroke-width="1"/>
+    <path d="M0,-15 C-8,-20 -15,-15 -12,-8 C-18,-12 -22,-5 -15,2" fill="#FF3333" stroke="#8B0000" stroke-width="1"/>
+    <!-- 경고 표시 -->
+    <rect x="-15" y="-35" width="30" height="10" fill="#8B0000" rx="2" ry="2"/>
+    <text x="0" y="-27" font-family="Arial" font-size="8" text-anchor="middle" fill="white">GMO</text>
+    <!-- 빛나는 효과 -->
+    <circle cx="0" cy="-15" r="25" fill="none" stroke="#FF0000" stroke-width="1" opacity="0.3"/>
+    <circle cx="0" cy="-15" r="30" fill="none" stroke="#FF0000" stroke-width="1" opacity="0.2"/>
+  </g>
+</svg>
